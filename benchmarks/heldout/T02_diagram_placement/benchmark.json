@@ -1,0 +1,28 @@
+{
+  "id": "T02",
+  "name": "Diagram entity placement with non-overlap and anchoring",
+  "split": "heldout",
+  "sense": "min",
+  "source": "graphdraw-mainerd from MIPLIB-NL (Li et al., 2026)",
+  "num_constraint_families": 15,
+  "relaxations": {
+    "expert": null,
+    "autolr": [
+      "c6",
+      "c8",
+      "c9"
+    ]
+  },
+  "instances": {
+    "medium": [
+      "T02_e9_1.npz",
+      "T02_e9_2.npz",
+      "T02_e9_3.npz"
+    ],
+    "hard": [
+      "T02_e14_3.npz",
+      "T02_e15_1.npz",
+      "T02_e15_2.npz"
+    ]
+  }
+}

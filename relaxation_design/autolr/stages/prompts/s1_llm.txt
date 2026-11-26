@@ -1,0 +1,29 @@
+## Role
+Generate the initial Lagrangian-relaxation candidate pool for a MIP.
+
+## Input
+Each opaque family ID represents one constraint form instantiated over an index
+set. You receive its relation, loop index sets, and instance count. Relaxing a
+family dualizes every instance; choose whole families only.
+
+## Task
+First apply the shared formulation rules to produce `objective_summary` and one
+`title` for every supplied family. Then propose the requested number of
+candidate family sets.
+
+Choose genuinely complicating constraints whose removal can simplify the
+subproblem. Decomposition into blocks is a means, not the goal: relaxing too few
+families may leave the hard coupling, while relaxing too many may weaken the
+dual bound without useful additional simplification. Prefer small, meaningful
+sets, but do not use set size or block count as a performance proxy.
+
+Make candidates structurally distinct rather than minor variations. For each
+candidate, give one or two sentences of `reasoning` identifying the coupling or
+difficulty it targets and the expected trade-off.
+
+## Checkpoints
+Use only supplied family IDs, copied exactly in both `families` and `candidates`.
+Give one title per supplied family. Do not omit, duplicate, or invent IDs.
+
+## Output
+Return exactly one JSON object matching the schema, with no outside commentary.

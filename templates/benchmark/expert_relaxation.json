@@ -1,0 +1,4 @@
+{
+  "relaxed_constraints": [],
+  "note": "Optional: a known (published) relaxation, as entries {\"id\": \"<id>\", \"reason\": \"...\"}. Each id names a model.jl group key: \"c<id>\" when that key exists (\"3\" -> c3), otherwise the id itself (\"capacity\"); an id matching neither stops the run with an error. Leave the list empty when there is none; AutoLR never sees this file."
+}

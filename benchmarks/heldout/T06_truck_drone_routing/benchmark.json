@@ -1,0 +1,31 @@
+{
+  "id": "T06",
+  "name": "Two-echelon truck and drone routing for post-disaster relief",
+  "split": "heldout",
+  "sense": "min",
+  "source": "Nguyen et al. (2026)",
+  "num_constraint_families": 19,
+  "relaxations": {
+    "expert": null,
+    "autolr": [
+      "c10a",
+      "c10c",
+      "c10d"
+    ]
+  },
+  "instances": {
+    "medium": [
+      "T06_10_07_2_1.npz",
+      "T06_10_07_2_2.npz",
+      "T06_10_07_2_3.npz"
+    ],
+    "hard": [
+      "T06_10_09_2_1.npz",
+      "T06_10_09_2_2.npz",
+      "T06_10_09_2_3.npz"
+    ]
+  },
+  "search": {
+    "stall_patience": 5
+  }
+}

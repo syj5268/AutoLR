@@ -1,0 +1,11 @@
+{
+  "id": "__ID__",
+  "name": "__NAME__",
+  "split": "__SPLIT__",
+  "sense": "min",
+  "source": "",
+  "relaxations": {
+    "expert": null,
+    "autolr": null
+  }
+}

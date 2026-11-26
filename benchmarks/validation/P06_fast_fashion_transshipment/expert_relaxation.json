@@ -1,0 +1,27 @@
+{
+  "relaxed_constraints": [
+    {
+      "id": "4b",
+      "constraint": "z_{ipk} \\le \\sum_{j\\in I} s_{jpk} x_{jip}, \\quad \\forall i\\in I,\\; p\\in P,\\; k\\in K_p",
+      "location": "Equation (4b), Section 5.1 'Obtaining upper bounds', page 7",
+      "reason": "The paper explicitly states that constraints (4b) complicate the problem because they connect z variables to x variables. Relaxing them is part of the Lagrangian relaxation used to obtain upper bounds.",
+      "role": "linking / sales-inventory coupling",
+      "decomposition_effect": "Relaxing (4b) separates the z variables from the x variables, enabling decomposition into a z-subproblem and other subproblems.",
+      "selection_basis": "theoretical"
+    },
+    {
+      "id": "4h",
+      "constraint": "x_{ijp} \\le y_{ij}, \\quad \\forall i,j\\in I,\\; j\\ne i,\\; p\\in P",
+      "location": "Equation (4h), Section 5.1 'Obtaining upper bounds', page 7",
+      "reason": "The paper explicitly states that constraints (4h) complicate the problem because they connect x variables to y variables. Relaxing them is part of the Lagrangian relaxation used to obtain upper bounds.",
+      "role": "linking / connection activation",
+      "decomposition_effect": "Relaxing (4h) separates the x and y decisions, enabling decomposition into an x-subproblem and a y-subproblem.",
+      "selection_basis": "theoretical"
+    }
+  ],
+  "ambiguities": [
+    "The paper does not provide an experimental comparison among alternative Lagrangian relaxation choices; therefore the selection is based on the theoretical relaxation design in Section 5.1.",
+    "In Equation (4e), the paper uses J although J is not defined; this ambiguity does not affect which constraints are relaxed.",
+    "The paper contains some typographical inconsistencies in the relaxation section and subproblem expressions, but it clearly states in Section 5.1 that constraints (4b) and (4h) are the complicating constraints relaxed with multipliers alpha and beta, respectively."
+  ]
+}

@@ -1,0 +1,45 @@
+{
+  "extends": "base.json",
+  "results_dir": "../results/relaxation_design/phase1",
+  "budget": {
+    "stage1_trial_sec": 120.0,
+    "stage2_trial_sec": 120.0
+  },
+  "direct_solve": {
+    "time_limit_sec": 120.0,
+    "expect_solver_version": "13.0.1",
+    "threads": 0
+  },
+  "evaluation_cache": {
+    "enabled": true,
+    "dir": "../results/relaxation_design/phase1/cache",
+    "store_failures": true
+  },
+  "candidates": {
+    "llm": {
+      "enabled": true,
+      "backend": "anthropic"
+    }
+  },
+  "structure_detection": {
+    "make_incidence_plot": false
+  },
+  "stage1": {
+    "llm_pool_size": 3,
+    "shared_init_pool": true,
+    "configs": [
+      {
+        "name": "default",
+        "params": {}
+      }
+    ]
+  },
+  "stage2": {
+    "configs": [
+      {
+        "name": "default",
+        "params": {}
+      }
+    ]
+  }
+}

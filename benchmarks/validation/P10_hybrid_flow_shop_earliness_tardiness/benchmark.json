@@ -1,0 +1,28 @@
+{
+  "id": "P10",
+  "name": "Hybrid flow-shop scheduling with earliness/tardiness",
+  "split": "validation",
+  "sense": "min",
+  "source": "Ding et al. (2014)",
+  "num_constraint_families": 10,
+  "relaxations": {
+    "expert": [
+      "c8"
+    ],
+    "autolr": [
+      "c6"
+    ]
+  },
+  "instances": {
+    "medium": [
+      "P10_8_3_1_dd0p2_1.npz",
+      "P10_8_3_1_dd0p2_2.npz",
+      "P10_8_3_1_dd0p2_3.npz"
+    ],
+    "hard": [
+      "P10_10_3_1_dd0p3_1.npz",
+      "P10_10_3_1_dd0p3_2.npz",
+      "P10_10_3_1_dd0p3_3.npz"
+    ]
+  }
+}

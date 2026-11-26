@@ -1,0 +1,31 @@
+{
+  "id": "P06",
+  "name": "Capacity-constrained fast-fashion transshipment",
+  "split": "validation",
+  "sense": "max",
+  "source": "Naderi et al. (2020)",
+  "num_constraint_families": 7,
+  "relaxations": {
+    "expert": [
+      "c4b",
+      "c4h"
+    ],
+    "autolr": [
+      "c4f",
+      "c4g",
+      "c4h"
+    ]
+  },
+  "instances": {
+    "medium": [
+      "P06_20_20_10_high_af1_bf0p1_1.npz",
+      "P06_20_20_10_high_af1_bf0p1_2.npz",
+      "P06_20_20_10_high_af1_bf0p1_3.npz"
+    ],
+    "hard": [
+      "P06_25_20_10_high_af1_bf0p1_hs200_1.npz",
+      "P06_25_20_10_high_af1_bf0p1_hs200_2.npz",
+      "P06_25_20_10_high_af1_bf0p1_hs200_3.npz"
+    ]
+  }
+}

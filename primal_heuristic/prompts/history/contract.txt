@@ -1,0 +1,55 @@
+Program contract
+The program has exactly two top-level functions:
+
+function generated_primal_recovery(
+    lr::LagrangianModel, raw_data::Dict;
+    optimizer=nothing, primal_cfg=Dict{String,Any}(),
+)::Dict{String,Any}
+
+function generated_primal_improvement(
+    lr::LagrangianModel, raw_data::Dict, feasible_solution::Dict;
+    optimizer=nothing, primal_cfg=Dict{String,Any}(),
+)::Dict{String,Any}
+
+Both return Dict{String,Any}("method" => "agent_generated",
+"variables" => Dict{String,Float64}(...), "diagnostics" => Dict{String,Any}())
+with a value for every name in lr.original.variable_names, within bounds,
+integral for integer variables and 0.0 or 1.0 for binaries. Keep diagnostics
+small and JSON-serializable.
+[[CALL_ORDER]]
+
+[[LR_INPUTS]]
+
+Model access (read-only)
+- lr.original holds model (JuMP), objective_sense (:Min/:Max),
+  variable_names, discrete_var_names and constraint_data, whose records have
+  .name, .sense (:eq/:leq/:geq), .rhs and .n_vars.
+- objective_function(lr.original.model).terms maps VariableRef to its
+  coefficient; name(var) gives the variable name. For constraint
+  coefficients use list_of_constraint_types(model), all_constraints(model,
+  F, S) and constraint_object(cref).func/.set. Bound and domain queries such
+  as lower_bound and is_binary are available.
+
+Code rules
+- Same inputs give the same outputs: no randomness or global state.
+- Read sizes, costs and bounds at runtime and take variable-name patterns from
+  model_source; never hardcode values of one instance. The program will also
+  run on other instances of this formulation, including harder ones.
+- Solver-free: no optimize!, set_optimizer, FeasibilityJump or recovery and
+  validator calls. No file, network, process or environment access (open,
+  run, download, ENV, ccall, Pkg), no include, eval, Meta.parse, Threads or
+  @async, no model mutation (@constraint, @variable, set_*, fix, delete,
+  MOI.set) and no reflection (getfield, setfield!, getglobal, backend).
+- Put helpers inside the two functions; no using or import. Do not mutate
+  lr, its model or the inputs.
+
+Editing hints
+- Rounding a value that appears in an equality row breaks that row unless
+  another value compensates.
+- A variable usually appears in several rows; changing it to repair one row
+  changes the residual of the others.
+- Linked pairs such as an indicator and the quantity it enables (y <= M x)
+  hold or fail together.
+
+Evaluation
+[[EVALUATION]]

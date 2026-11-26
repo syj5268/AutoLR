@@ -1,0 +1,6 @@
+{
+  "extends": "phase1.json",
+  "stage2": {
+    "strategy": "random"
+  }
+}

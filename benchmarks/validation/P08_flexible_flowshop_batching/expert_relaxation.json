@@ -1,0 +1,36 @@
+{
+  "relaxed_constraints": [
+    {
+      "id": "6",
+      "constraint": "\\sum_{i=1}^{n} \\sum_{\\lambda=\\max\\{0,\\tau-p_i+1\\}}^{\\tau} x_{i\\lambda} \\le M,\\ \\forall\\ 0 \\le \\tau < T",
+      "location": "Constraint (6), Section 2.1; dualized in Section 3, equation (15)",
+      "reason": "The paper explicitly states that the Lagrangian relaxation is obtained by dualizing constraint (6) with nonnegative multipliers v_\\tau.",
+      "role": "Stage-1 capacity constraint; machine-capacity coupling across jobs and batches over time.",
+      "decomposition_effect": "Relaxing this capacity coupling removes the shared stage-1 machine interaction across batches, helping decompose the problem into separate batch subproblems Z_k(v,u,q).",
+      "selection_basis": "theoretical"
+    },
+    {
+      "id": "10",
+      "constraint": "\\sum_{k=1}^{n_b} b(k)\\left(z_{k\\tau} - \\sum_{\\lambda=0}^{\\tau-\\rho_k} y_{k\\lambda}\\right) \\le B,\\ \\forall\\ 0 \\le \\tau < T",
+      "location": "Constraint (10), Section 2.1; dualized in Section 3, equation (15)",
+      "reason": "The paper explicitly states that the Lagrangian relaxation is obtained by dualizing constraint (10) with nonnegative multipliers u_\\tau.",
+      "role": "Buffer-capacity coupling constraint; shared resource limitation linking batch presence in buffer across all batches and times.",
+      "decomposition_effect": "Relaxing the global buffer capacity removes cross-batch resource competition in the buffer, which is necessary for decomposition by batch.",
+      "selection_basis": "theoretical"
+    },
+    {
+      "id": "11",
+      "constraint": "\\sum_{k=1}^{n_b} \\sum_{\\lambda=\\max\\{0,\\tau-\\rho_k+1\\}}^{\\tau} y_{k\\lambda} \\le 1,\\ \\forall\\ 0 \\le \\tau < T",
+      "location": "Constraint (11), Section 2.1; dualized in Section 3, equation (15)",
+      "reason": "The paper explicitly states that the Lagrangian relaxation is obtained by dualizing constraint (11) with nonnegative multipliers q_\\tau.",
+      "role": "Stage-2 single-machine capacity constraint; exclusivity/capacity coupling across batches over time.",
+      "decomposition_effect": "Relaxing the shared stage-2 machine exclusivity removes the remaining cross-batch temporal coupling, enabling decomposition into n_b independent subproblems, one per batch.",
+      "selection_basis": "theoretical"
+    }
+  ],
+  "ambiguities": [
+    "The paper does not report an experimental comparison among alternative sets of relaxed constraints; therefore the choice is based on the theoretical Lagrangian formulation in Section 3.",
+    "Constraints (7)-(9) use batch index range 0 \\le k \\le n_b in the paper, although batches are defined as 1,\\dots,n_b; this inconsistency does not affect identification of the relaxed constraints because only (6), (10), and (11) are explicitly dualized.",
+    "In constraint (10), the term \\sum_{\\lambda=0}^{\\tau-\\rho_k} y_{k\\lambda} is not explicitly qualified for \\tau < \\rho_k; the executable interpretation uses an empty sum equal to 0."
+  ]
+}

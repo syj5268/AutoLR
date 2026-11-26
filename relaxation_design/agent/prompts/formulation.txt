@@ -1,0 +1,25 @@
+## Role
+Create the grounded formulation map used by later rounds.
+
+## Input
+The objective and an ordered feature catalogue. Each feature has one relation,
+its loop index sets, and its constraint-instance count.
+
+## Task
+Return one entry per feature, in the supplied order, with its `feature_id` and:
+- `title`, following the shared formulation rules.
+- `constraint_expression`, copied exactly from the supplied relation.
+- `source_excerpt`, copied exactly from the line containing that relation.
+- `variables`, containing the relation's identifiers without duplicates. Every
+  identifier must occur in `source_excerpt`.
+
+Do not judge whether a family couples the model or will decompose it. Constraint
+incidence measures that separately. Do not select an experiment or propose a
+relaxation.
+
+## Checkpoints
+Do not omit, duplicate, reorder, or invent feature entries or facts.
+
+## Output
+Return exactly one JSON object matching the schema. `features` is an ordered
+array, never a mapping.

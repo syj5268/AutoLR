@@ -1,0 +1,36 @@
+{
+  "relaxed_constraints": [
+    {
+      "id": "3",
+      "constraint": "Time capacity constraints: \\(\\sum_{j \\in J_m} pt_{jt}^{m} X_{jt}^{m} + \\sum_{j \\in J_m} st_{jt}^{m} Y_{jt}^{m} \\le ca_t^{m}\\quad \\forall t \\in T,\\ m \\in M\\)",
+      "location": "Equation (3), Section 3; explicitly stated as dualized in Section 4.1 (page 5)",
+      "reason": "The paper states that these constraints are dualized into the objective in the Lagrangian relaxation so that the problem decomposes into single-item uncapacitated problems.",
+      "role": "capacity; coupling across items through shared machine-time resources",
+      "decomposition_effect": "Relaxing these constraints helps separate the model by item because machine-time interactions across items are removed from the feasible region and transferred to the objective via multipliers \\(\\mu_t^m\\).",
+      "selection_basis": "theoretical"
+    },
+    {
+      "id": "4",
+      "constraint": "Carbon emission constraints: \\(\\sum_{j \\in J_m}\\sum_{m \\in M} pe_{jt}^{m} X_{jt}^{m} + \\sum_{j \\in J_m}\\sum_{m \\in M} se_{jt}^{m} Y_{jt}^{m} \\le em_t\\quad \\forall t \\in T\\)",
+      "location": "Equation (4), Section 3; explicitly stated as dualized in Section 4.1 (page 5)",
+      "reason": "The paper states that these constraints are dualized into the objective in the Lagrangian relaxation, contributing to the decomposition of the model into single-item uncapacitated problems.",
+      "role": "periodic environmental capacity; coupling across items and machines through shared emission budget per period",
+      "decomposition_effect": "Relaxing these constraints removes the per-period global emission coupling and shifts it to the objective via multipliers \\(\\gamma_t\\), supporting item-wise decomposition.",
+      "selection_basis": "theoretical"
+    },
+    {
+      "id": "7",
+      "constraint": "Machine purchase linking constraints: \\(Y_{jt}^{m} \\le P^{m}\\quad \\forall j \\in J,\\ t \\in T,\\ m \\in \\tilde{M},\\ m \\in M_j\\)",
+      "location": "Equation (7), Section 3; explicitly stated as dualized in Section 4.1 (page 5)",
+      "reason": "The paper states that these constraints are dualized into the objective in the Lagrangian relaxation along with (3) and (4). Their relaxation helps decouple machine purchase decisions from item-period setup decisions.",
+      "role": "linking / purchase-use coupling between strategic machine acquisition and operational setup decisions",
+      "decomposition_effect": "Relaxing these constraints allows the Lagrangian subproblem to split into one subproblem over purchase variables and separate item-level production-planning subproblems, with the coupling handled through multipliers \\(\\delta_{jt}^m\\).",
+      "selection_basis": "theoretical"
+    }
+  ],
+  "ambiguities": [
+    "The paper's printed indexing for constraint (4) is inconsistent: it writes sums over \\(j \\in J_m\\) and \\(m \\in M\\) simultaneously, although \\(J_m\\) depends on \\(m\\). The relaxation description clearly identifies equation (4) as relaxed, but the exact cleaned-up index syntax is not printed there.",
+    "No computational study compares alternative sets of relaxed constraints and selects one empirically as best. Therefore the selection is based on the theoretical Lagrangian design in Section 4.1.",
+    "The paper also remarks that relaxing demand satisfaction constraints (2) gives worse early lower bounds and is not the proposed choice; however, (2) is not part of the actual relaxation used in the paper."
+  ]
+}

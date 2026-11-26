@@ -1,0 +1,30 @@
+{
+  "id": "T10",
+  "name": "Network scheduling with cross-docking and loading constraints",
+  "split": "heldout",
+  "sense": "min",
+  "source": "Castellucci et al. (2021)",
+  "num_constraint_families": 10,
+  "relaxations": {
+    "expert": null,
+    "autolr": [
+      "c5",
+      "c10"
+    ]
+  },
+  "instances": {
+    "medium": [
+      "T10_8_25_1.npz",
+      "T10_8_25_2.npz",
+      "T10_8_25_3.npz"
+    ],
+    "hard": [
+      "T10_10_25_1.npz",
+      "T10_10_25_2.npz",
+      "T10_10_25_3.npz"
+    ]
+  },
+  "search": {
+    "stall_patience": 5
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "relaxed_constraints": [
+    {
+      "id": "2",
+      "constraint": "\\(\\sum_{j \\in M_i} x_{ij} \\le w_i^T,\\ \\forall i \\in N\\)",
+      "location": "Equation (2), Section 3; explicitly stated in Section 4.1 as 'moving constraints (2) to the objective function'",
+      "reason": "The paper forms the Lagrangian relaxation by dualizing the order assignment constraints with multipliers \\(\\mu_i\\).",
+      "role": "coupling / assignment conservation across admissible charge-lots for each order",
+      "decomposition_effect": "Relaxing these constraints decomposes the problem by charge-lot j, producing lower-level subproblems for each charge-lot and a higher-level problem over the y-variables.",
+      "selection_basis": "theoretical"
+    }
+  ],
+  "ambiguities": [
+    "The paper does not report an experimental comparison of alternative relaxation choices; therefore the relaxed constraint is identified from the theoretical Lagrangian relaxation design in Section 4.1.",
+    "The admissibility sets \\(M_i\\) and \\(N_j\\) are defined verbally rather than by numbered equations.",
+    "The paper later reformulates the objective using \\(\\tilde{c}_{ij} = c_{ij} - p_i - q_j\\), but the relaxed constraint remains equation (2)."
+  ]
+}

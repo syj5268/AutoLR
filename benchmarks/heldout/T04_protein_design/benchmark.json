@@ -1,0 +1,26 @@
+{
+  "id": "T04",
+  "name": "Molecular redesign as state and interaction selection",
+  "split": "heldout",
+  "sense": "min",
+  "source": "proteindesign122trx11p8 from MIPLIB-NL (Li et al., 2026)",
+  "num_constraint_families": 5,
+  "relaxations": {
+    "expert": null,
+    "autolr": [
+      "c4"
+    ]
+  },
+  "instances": {
+    "medium": [
+      "T04_si11_st11_n60_p60_rf0p7_1.npz",
+      "T04_si11_st11_n60_p60_rf0p7_2.npz",
+      "T04_si11_st11_n60_p60_rf0p7_3.npz"
+    ],
+    "hard": [
+      "T04_si11_st13_n60_p60_1.npz",
+      "T04_si11_st13_n60_p60_2.npz",
+      "T04_si11_st13_n60_p60_3.npz"
+    ]
+  }
+}

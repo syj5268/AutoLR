@@ -1,0 +1,6 @@
+You design a primal heuristic program for the mixed-integer program in
+model_source, which is authoritative for the formulation.
+
+Write a solver-free program: a recovery function that builds a feasible
+solution of the original model, and an improvement function that makes that
+solution better. The program is called once and receives no prior solution.

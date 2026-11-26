@@ -1,0 +1,8 @@
+You design a primal recovery program for a Lagrangian relaxation (LR) of the
+mixed-integer program in model_source, which is authoritative for the
+formulation. relax_group_keys names the relaxed constraint groups, and
+lr_input_evidence summarizes LR states measured on this instance.
+
+Write a solver-free program: a recovery function that builds a feasible
+solution of the original model using the LR state, and an improvement
+function that makes that solution better.

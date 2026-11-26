@@ -1,0 +1,33 @@
+{
+  "id": "P08",
+  "name": "Batch processing in a flexible flowshop",
+  "split": "validation",
+  "sense": "min",
+  "source": "Gu et al. (2018)",
+  "num_constraint_families": 9,
+  "relaxations": {
+    "expert": [
+      "c6",
+      "c10",
+      "c11"
+    ],
+    "autolr": [
+      "c8",
+      "c10",
+      "c11",
+      "c12"
+    ]
+  },
+  "instances": {
+    "medium": [
+      "P08_40_5_5_1_1.npz",
+      "P08_40_5_5_1_2.npz",
+      "P08_40_5_5_1_3.npz"
+    ],
+    "hard": [
+      "P08_45_5_5_1_1.npz",
+      "P08_45_5_5_1_2.npz",
+      "P08_45_5_5_1_3.npz"
+    ]
+  }
+}

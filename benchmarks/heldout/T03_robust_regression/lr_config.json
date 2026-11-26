@@ -1,0 +1,28 @@
+{
+  "paper_id": "T03",
+  "instance_path": "instances/medium/T03_n49_m300_1.npz",
+  "paper_json_path": "expert_relaxation.json",
+  "algorithm": "bundle",
+  "relaxation": {
+    "strategy": "families",
+    "families": {
+      "names": []
+    }
+  },
+  "subproblem_solver": {
+    "solver_type": "gurobi",
+    "parallel": true
+  },
+  "multiplier_init": {
+    "method": "zero"
+  },
+  "bundle": {},
+  "termination": {
+    "max_time_sec": 120.0
+  },
+  "primal_recovery": {
+    "enabled": false
+  },
+  "verbose": true,
+  "log_frequency": 10
+}

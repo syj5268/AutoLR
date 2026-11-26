@@ -1,0 +1,32 @@
+{
+  "id": "P04",
+  "name": "Green capacitated multi-item lot sizing with parallel machines",
+  "split": "validation",
+  "sense": "min",
+  "source": "Wu et al. (2018)",
+  "num_constraint_families": 6,
+  "relaxations": {
+    "expert": [
+      "c3",
+      "c4",
+      "c7"
+    ],
+    "autolr": [
+      "c3",
+      "c4",
+      "c6"
+    ]
+  },
+  "instances": {
+    "medium": [
+      "P04_J15T12M6_low_low_high_low_low_low_1.npz",
+      "P04_J15T12M6_low_low_high_low_low_low_2.npz",
+      "P04_J15T12M6_low_low_high_low_low_low_3.npz"
+    ],
+    "hard": [
+      "P04_J30T24M12_low_low_high_low_low_low_1.npz",
+      "P04_J30T24M12_low_low_high_low_low_low_2.npz",
+      "P04_J30T24M12_low_low_high_low_low_low_3.npz"
+    ]
+  }
+}

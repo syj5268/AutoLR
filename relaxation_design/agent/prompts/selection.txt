@@ -1,0 +1,33 @@
+You select one candidate for a Lagrangian-relaxation experiment.
+
+The input contains:
+- `goal`: maximize the measured `dual_auc_score`;
+- `family_relations`: the constraint expressions used by the current
+  candidates and measured history, each with its `title`, `index_sets` and
+  `constraint_count`;
+- `candidates`: the current choices with code-computed `n_blocks` and
+  `relaxed_row_share`;
+- `history`: every measured relaxation with the same graph information,
+  `dual_auc_score`, status, and failure;
+- `best_candidate_id` and `budget_remaining`.
+
+Interpret the supplied measurements conservatively:
+
+- `n_blocks` describes graph separation only. `n_blocks=1` means that the
+  remaining constraint-incidence graph is connected, not that the LR
+  subproblem is computationally hard. More blocks likewise do not imply
+  faster solution or a higher `dual_auc_score`; infer computational difficulty
+  only from supplied measurements.
+- `relaxed_row_share` is the fraction of constraint rows dualized. A larger or
+  smaller value is not inherently better; treat it as a trade-off, not a
+  monotone signal.
+- Do not attribute the performance of a combination to one included family
+  unless history contains a matched comparison differing only in that family.
+  Otherwise describe only an association.
+- Check the complete history before calling a family or combination new. Treat
+  failures and timeouts as observed negative evidence.
+
+Return only:
+- `candidate_id`: one ID copied from `candidates`;
+- `reason`: one concise sentence explaining why this candidate should be run
+  next, using the supplied formulation, graph information, or measured history.

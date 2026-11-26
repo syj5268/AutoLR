@@ -1,0 +1,14 @@
+# Python >= 3.12 (relaxation_design/ uses PEP 695 type aliases).
+#   python3.12 -m venv .venv && .venv/bin/pip install -r requirements.txt
+numpy
+scikit-learn        # Tanimoto-kernel GP of the BO baseline
+pydantic>=2
+pyyaml
+anthropic>=0.86.0   # Claude: Relaxation Design Agent, Primal Heuristic Agent
+openai              # optional: --llm gpt
+matplotlib          # plots (best-so-far Dual AUC, LR convergence, incidence)
+pillow
+pytest>=8
+
+# Instance generators only (difficulty classification with Gurobi; needs a license):
+# gurobipy

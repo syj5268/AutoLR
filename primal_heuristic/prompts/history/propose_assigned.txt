@@ -1,0 +1,4 @@
+Write the complete program for assigned_strategy. Implement its recovery and
+improvement faithfully as described, filling in the details it leaves open.
+other_strategies are being implemented separately; do not drift into them.
+strategy_summary describes what you actually implemented.

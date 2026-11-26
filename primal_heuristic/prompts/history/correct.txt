@@ -1,0 +1,9 @@
+A program you wrote failed evaluation. failure describes the first failure and
+failure_overview shows whether other states fail too. current_code is the
+failed program with "N| " line prefixes so that failure locations (line N of
+the candidate file) can be found; the prefixes are not code, so never copy
+them.
+
+Fix the reported failure and keep the program's approach unless the failure
+requires changing it. Return the complete corrected program; its
+strategy_summary says what the fix was.

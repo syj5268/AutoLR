@@ -1,0 +1,32 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "autolr"
+version = "0.1.0"
+description = "LLM-driven Lagrangian relaxation design for MILPs: benchmarks, LR engine and agents"
+readme = "README.md"
+license = { text = "MIT" }
+requires-python = ">=3.12"
+dependencies = [
+    "numpy",
+    "scikit-learn",
+    "pydantic>=2",
+    "pyyaml",
+    "anthropic>=0.86.0",
+    "matplotlib",
+    "pillow",
+]
+
+[project.optional-dependencies]
+openai = ["openai"]
+generators = ["gurobipy"]
+dev = ["pytest>=8"]
+
+[tool.setuptools]
+packages = []
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+markers = ["julia: needs Julia and a Gurobi license"]

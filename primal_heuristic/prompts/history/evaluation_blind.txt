@@ -1,0 +1,20 @@
+Programs are scored on [[TRAIN_INSTANCES]] of this formulation,
+generated with its medium setting; the program will later run on harder
+instances. On each
+training instance the program is called once, with no prior solution; the
+instances are run one after the other. Each call has
+[[RECOVERY_BUDGET_SEC]] s for recovery plus improvement, given in
+primal_cfg["max_runtime_sec"]; improvement receives what recovery left of it
+in its own primal_cfg["max_runtime_sec"]. Pace the search by the budget in
+primal_cfg rather than by a fixed amount of work. A call that runs past its
+budget has its result discarded; it is not a failure, but it scores as no
+solution. An exception or an infeasible return on any training instance
+fails the program. The score is the mean relative gap over the training
+instances: on each instance the gap is |z - b| / max(|z|, 1e-9), where z is
+the objective of the returned solution and b a bound on the optimal
+objective of that instance; an instance without a solution counts as gap 1.
+Lower is better. The bound is itself loose, so even a very good solution
+keeps a sizeable gap; what matters is the difference between programs on the
+same instances. A program replaces the current best only if its mean gap is
+below the current best's by more than [[MIN_IMPROVEMENT]]; a tie keeps the
+current best.

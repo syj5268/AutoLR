@@ -1,0 +1,7 @@
+history lists every program tried in this run with its strategy, its outcome
+(with a one-line reason when it failed) and its measurements: for each
+training instance, the objective after recovery and after improvement, the
+relative gap to the bound (gap_to_bound), the runtime and whether the call ran past its budget
+(over_cap), and the mean gap over the training instances
+(mean_gap_to_bound). current_best_code is the program with the best score;
+its history entry has is_current_best.

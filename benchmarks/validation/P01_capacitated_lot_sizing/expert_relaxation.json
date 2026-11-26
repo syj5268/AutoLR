@@ -1,0 +1,16 @@
+{
+  "relaxed_constraints": [
+    {
+      "id": "3",
+      "constraint": "\\sum_{i \\in I} a_i x_{it} \\le C_t, \\; t \\in T",
+      "location": "Equation (3), capacity constraints",
+      "reason": "The paper states that the Lagrange relaxation approach relaxes the capacity constraints into the objective function. These are the bottleneck resource constraints coupling all items within each period.",
+      "role": "capacity; coupling across items within each period",
+      "decomposition_effect": "Relaxing these constraints decomposes the capacitated multi-item problem into several uncapacitated single-item lot-sizing problems, each solvable by dynamic programming.",
+      "selection_basis": "theoretical"
+    }
+  ],
+  "ambiguities": [
+    "The source paper states in its abstract that the Lagrangian relaxation relaxes the capacity constraints into the objective function; the selection follows this stated design."
+  ]
+}

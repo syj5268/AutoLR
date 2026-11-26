@@ -1,0 +1,30 @@
+{
+  "id": "T08",
+  "name": "Language-model placement on heterogeneous GPUs via max-flow",
+  "split": "heldout",
+  "sense": "max",
+  "source": "Mei et al. (2025)",
+  "num_constraint_families": 10,
+  "relaxations": {
+    "expert": null,
+    "autolr": [
+      "c4c",
+      "c4d"
+    ]
+  },
+  "instances": {
+    "medium": [
+      "T08_7_42_1.npz",
+      "T08_7_42_2.npz",
+      "T08_7_42_3.npz"
+    ],
+    "hard": [
+      "T08_8_30_1.npz",
+      "T08_8_30_2.npz",
+      "T08_8_30_3.npz"
+    ]
+  },
+  "search": {
+    "stall_patience": 5
+  }
+}

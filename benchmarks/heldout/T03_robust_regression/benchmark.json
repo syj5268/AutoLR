@@ -1,0 +1,24 @@
+{
+  "id": "T03",
+  "name": "Robust linear regression with outlier exclusion",
+  "split": "heldout",
+  "sense": "min",
+  "source": "neos-3754480-nidda from MIPLIB-NL (Li et al., 2026)",
+  "num_constraint_families": 7,
+  "relaxations": {
+    "expert": null,
+    "autolr": null
+  },
+  "instances": {
+    "medium": [
+      "T03_n49_m300_1.npz",
+      "T03_n49_m300_2.npz",
+      "T03_n49_m300_3.npz"
+    ],
+    "hard": [
+      "T03_n75_m300_2.npz",
+      "T03_n75_m300_3.npz",
+      "T03_n80_m300_1.npz"
+    ]
+  }
+}

@@ -1,0 +1,16 @@
+[[TASK]]
+The user message holds this run's fixed inputs first and then, under
+"instructions", what this request asks for.
+
+Return only this JSON object; payload.code is the complete program, pure
+Julia without markdown fences:
+{
+  "schema_version": "1.0",
+  "status": "success",
+  "payload": {
+    "strategy_summary": "two or three sentences",
+    "code": "function generated_primal_recovery(...)\n...\nend\n\nfunction generated_primal_improvement(...)\n...\nend"
+  }
+}
+
+[[CONTRACT]]

@@ -1,0 +1,32 @@
+{
+  "id": "P02",
+  "name": "Constrained long-term production scheduling",
+  "split": "validation",
+  "sense": "max",
+  "source": "Moosavi et al. (2014)",
+  "num_constraint_families": 5,
+  "relaxations": {
+    "expert": [
+      "c2",
+      "c3",
+      "c4"
+    ],
+    "autolr": [
+      "c2",
+      "c3",
+      "c4"
+    ]
+  },
+  "instances": {
+    "medium": [
+      "P02_2_5_9_T8_D2_high_1.npz",
+      "P02_2_5_9_T8_D2_high_2.npz",
+      "P02_2_5_9_T8_D2_high_3.npz"
+    ],
+    "hard": [
+      "P02_2_5_10_T8_D2_high_1.npz",
+      "P02_2_5_10_T8_D2_high_2.npz",
+      "P02_2_5_10_T8_D2_high_3.npz"
+    ]
+  }
+}

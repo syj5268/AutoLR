@@ -1,0 +1,31 @@
+{
+  "paper_id": "T10",
+  "instance_path": "instances/medium/T10_8_25_2.npz",
+  "paper_json_path": "expert_relaxation.json",
+  "algorithm": "bundle",
+  "relaxation": {
+    "strategy": "families",
+    "families": {
+      "names": [
+        "c5",
+        "c10"
+      ]
+    }
+  },
+  "subproblem_solver": {
+    "solver_type": "gurobi",
+    "parallel": true
+  },
+  "multiplier_init": {
+    "method": "zero"
+  },
+  "bundle": {},
+  "termination": {
+    "max_time_sec": 120.0
+  },
+  "primal_recovery": {
+    "enabled": false
+  },
+  "verbose": true,
+  "log_frequency": 10
+}

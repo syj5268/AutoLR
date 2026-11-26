@@ -1,0 +1,14 @@
+## Shared formulation grounding
+Read only the supplied objective and constraint relations. Feature or family IDs
+are opaque positions, not descriptions. You are NOT given the model source or a
+problem description; do not infer a domain the algebra does not support.
+
+Derive:
+- `objective_summary`: one sentence stating what is decided and what the
+  objective trades off, while preserving its sense.
+- `title`: for every relation, at most ten words describing what it restricts
+  and over what, read off the relation. Prefer "at most one machine per item and
+  period" to a generic category such as "capacity constraint".
+
+Use the supplied IDs exactly. Do not replace algebraic meaning with modeller
+labels or unsupported interpretation.

@@ -1,0 +1,100 @@
+{
+  "run_id": null,
+  "results_dir": "../results/relaxation_design",
+  "repo_root": "..",
+  "julia_bin": "julia",
+  "python_bin": null,
+  "candidates": {
+    "llm": {
+      "enabled": true,
+      "backend": "anthropic"
+    }
+  },
+  "stage1": {
+    "enabled": true,
+    "llm_pool_size": 3,
+    "shared_init_pool": false,
+    "shared_init_pool_label": "",
+    "configs": [
+      {
+        "name": "default",
+        "params": {}
+      }
+    ]
+  },
+  "stage2": {
+    "enabled": true,
+    "strategy": "random",
+    "max_consecutive_unproductive_rounds": 3,
+    "random": {
+      "seed": 117
+    },
+    "bo": {
+      "surrogate": "tanimoto",
+      "seed": 117,
+      "ucb_beta": 2.0,
+      "k_max": null,
+      "gp_n_restarts": 2
+    },
+    "llm": {
+      "request_timeout_sec": 120.0,
+      "domain_name": "autolr_lr",
+      "proposal_size": 6
+    },
+    "configs": [
+      {
+        "name": "default",
+        "params": {}
+      }
+    ]
+  },
+  "structure_detection": {
+    "enabled": true,
+    "timeout_sec": 300,
+    "reuse_graph_json": true,
+    "skip_if_exists": true,
+    "plot_timeout_sec": 180,
+    "bootstrap_missing": true,
+    "bootstrap_timeout_sec": 300
+  },
+  "direct_solve": {
+    "enabled": true,
+    "time_limit_sec": 120.0,
+    "solver_type": "gurobi",
+    "skip_if_exists": true
+  },
+  "lr": {
+    "startup_timeout_sec": 120.0,
+    "primal_recovery_budget_sec": 60.0,
+    "finalization_grace_sec": 20.0,
+    "hard_kill_grace_sec": 10.0,
+    "solver_type": "gurobi",
+    "subproblem_parallel": true,
+    "julia_threads": "auto",
+    "primal_recovery": {
+      "enabled": false,
+      "at_end": true,
+      "method": "feasibility_jump",
+      "fj_timeout": 60.0,
+      "fj_final_timeout": 60.0
+    },
+    "termination_extra": {},
+    "base_bundle_params": {
+      "lr_code_version": "2026-10-12-gurobi1301"
+    },
+    "keep_result_json": true,
+    "verbose": false,
+    "log_frequency": 25,
+    "oom_retries": 3,
+    "oom_retry_free_fraction": 0.6,
+    "oom_retry_max_wait_sec": 1800.0
+  },
+  "evaluation_cache": {
+    "enabled": false,
+    "dir": "../results/relaxation_design/eval_cache",
+    "store_failures": true
+  },
+  "state": {
+    "max_trajectory_points": 200
+  }
+}

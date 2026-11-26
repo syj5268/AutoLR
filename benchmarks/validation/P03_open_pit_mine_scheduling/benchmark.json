@@ -1,0 +1,31 @@
+{
+  "id": "P03",
+  "name": "Long-term production scheduling in an open-pit mine",
+  "split": "validation",
+  "sense": "max",
+  "source": "Tolouei et al. (2021)",
+  "num_constraint_families": 6,
+  "relaxations": {
+    "expert": [
+      "c3",
+      "c5",
+      "c6"
+    ],
+    "autolr": [
+      "c3",
+      "c7"
+    ]
+  },
+  "instances": {
+    "medium": [
+      "P03_8_8_6_T12_medium_1.npz",
+      "P03_8_8_6_T12_medium_2.npz",
+      "P03_8_8_6_T12_medium_3.npz"
+    ],
+    "hard": [
+      "P03_12_12_6_T12_medium_1.npz",
+      "P03_12_12_6_T12_medium_2.npz",
+      "P03_12_12_6_T12_medium_3.npz"
+    ]
+  }
+}

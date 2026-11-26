@@ -1,0 +1,37 @@
+{
+  "relaxed_constraints": [
+    {
+      "id": "4",
+      "constraint": "\\sum_{n=1}^{N}\\sum_{d=1}^{D}(Q_n^{o}+Q_n^{w})\\,b_n^{td} \\le M_{\\max}^{t} \\quad \\forall t",
+      "location": "Equation (4) in Section 3; stated as one of the constraints to which nonnegative Lagrangian multipliers are assigned in Section 3.2",
+      "reason": "The paper explicitly states in Section 3.2 that nonnegative Lagrangian multipliers are assigned to constraints (4), (8) and (9). Equation (4) is relaxed into the objective to form the Lagrangian function.",
+      "role": "capacity",
+      "decomposition_effect": "Relaxing the mining-capacity coupling across blocks and periods helps separate the problem structure in the Lagrangian subproblem.",
+      "selection_basis": "theoretical"
+    },
+    {
+      "id": "2",
+      "constraint": "\\sum_{n=1}^{N}(\\tilde g_n-\\tilde L_g^{\\,t})Q_n^{o}\\,b_n^{tp} \\ge 0 \\quad \\forall t,d",
+      "location": "Equation (8) in Section 3.1 (model builder group c2); stated in Section 3.2 as one of the constraints relaxed by Lagrangian multipliers",
+      "reason": "The paper explicitly says that Lagrangian multipliers are assigned to constraints (4), (8) and (9). Equation (8) is the grade blending constraint in the special-structure reformulation and is moved into the Lagrangian objective.",
+      "role": "coupling / blending",
+      "decomposition_effect": "Relaxing the grade-blending constraint removes blending coupling within each period-processing category, contributing to separability of the relaxed problem.",
+      "selection_basis": "theoretical"
+    },
+    {
+      "id": "3",
+      "constraint": "\\sum_{n=1}^{N} Q_n^{o}\\,b_n^{tp} \\le P_{\\max}^{t} \\quad \\forall t",
+      "location": "Equation (9) in Section 3.1 (model builder group c3); stated in Section 3.2 as one of the constraints relaxed by Lagrangian multipliers",
+      "reason": "The paper explicitly says that nonnegative Lagrangian multipliers are assigned to constraints (4), (8) and (9), so the processing-capacity constraint is also relaxed into the objective.",
+      "role": "capacity",
+      "decomposition_effect": "Relaxing processing capacity removes period-level ore-processing coupling and helps decompose the problem into smaller subproblems under the remaining reserve and slope constraints.",
+      "selection_basis": "theoretical"
+    }
+  ],
+  "ambiguities": [
+    "The paper’s Lagrangian relaxation is defined on the special-structure reformulation using equations (4), (8), and (9), not directly on the original equation set (1)-(6).",
+    "Section 3.2 states that multipliers lambda_tp, mu_tp and eta_td are assigned to constraints (4), (8) and (9), respectively, but the indexing notation is inconsistent across the text and equations.",
+    "Equation (8) is printed with quantification 'for all t,d' although the variable shown is b_n^{tp}; the processing-type index is inconsistently rendered in the paper.",
+    "No experimental section compares alternative choices of relaxed constraints; therefore the identification is based on the theoretical Lagrangian design rather than computational evidence."
+  ]
+}

@@ -1,0 +1,34 @@
+{
+  "id": "P07",
+  "name": "Two-stage hybrid flow shop with limited storage",
+  "split": "validation",
+  "sense": "min",
+  "source": "Gu et al. (2019)",
+  "num_constraint_families": 9,
+  "relaxations": {
+    "expert": [
+      "c7",
+      "c11",
+      "c12"
+    ],
+    "autolr": [
+      "c7",
+      "c8",
+      "c9",
+      "c11",
+      "c12"
+    ]
+  },
+  "instances": {
+    "medium": [
+      "P07_45_6_5_2_1.npz",
+      "P07_45_6_5_2_2.npz",
+      "P07_45_6_5_2_3.npz"
+    ],
+    "hard": [
+      "P07_50_6_5_2_1.npz",
+      "P07_50_6_5_2_2.npz",
+      "P07_50_6_5_2_3.npz"
+    ]
+  }
+}

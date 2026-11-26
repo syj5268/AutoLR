@@ -1,0 +1,25 @@
+{
+  "paper_id": "P06",
+  "instance_path": "instances/medium/P06_20_20_10_high_af1_bf0p1_1.npz",
+  "paper_json_path": "expert_relaxation.json",
+  "algorithm": "bundle",
+  "relaxation": {
+    "strategy": "expert"
+  },
+  "subproblem_solver": {
+    "solver_type": "gurobi",
+    "parallel": true
+  },
+  "multiplier_init": {
+    "method": "zero"
+  },
+  "bundle": {},
+  "termination": {
+    "max_time_sec": 120.0
+  },
+  "primal_recovery": {
+    "enabled": false
+  },
+  "verbose": true,
+  "log_frequency": 10
+}

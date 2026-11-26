@@ -1,0 +1,33 @@
+{
+  "id": "P09",
+  "name": "Integrated production and preventive-maintenance planning",
+  "split": "validation",
+  "sense": "min",
+  "source": "Alaoui-Selsouli et al. (2012)",
+  "num_constraint_families": 9,
+  "relaxations": {
+    "expert": [
+      "c9.1",
+      "c9.2"
+    ],
+    "autolr": [
+      "c9.1",
+      "c9.2",
+      "c13",
+      "c14",
+      "c15"
+    ]
+  },
+  "instances": {
+    "medium": [
+      "P09_21_30_0.95_I3_f50000_p0_h0_1.npz",
+      "P09_21_30_0.95_I3_f50000_p0_h0_2.npz",
+      "P09_21_30_0.95_I3_f50000_p0_h0_3.npz"
+    ],
+    "hard": [
+      "P09_30_30_0.95_I3_f50000_p0_h0_1.npz",
+      "P09_30_30_0.95_I3_f50000_p0_h0_2.npz",
+      "P09_30_30_0.95_I3_f50000_p0_h0_3.npz"
+    ]
+  }
+}

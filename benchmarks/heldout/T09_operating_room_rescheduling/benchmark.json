@@ -1,0 +1,29 @@
+{
+  "id": "T09",
+  "name": "Adaptive rescheduling of patients in operating-room blocks",
+  "split": "heldout",
+  "sense": "min",
+  "source": "Kamran et al. (2020)",
+  "num_constraint_families": 22,
+  "relaxations": {
+    "expert": null,
+    "autolr": [
+      "c7"
+    ]
+  },
+  "instances": {
+    "medium": [
+      "T09_20_3_1.npz",
+      "T09_20_3_2.npz",
+      "T09_20_3_3.npz"
+    ],
+    "hard": [
+      "T09_24_3_1.npz",
+      "T09_24_3_2.npz",
+      "T09_24_3_3.npz"
+    ]
+  },
+  "search": {
+    "stall_patience": 5
+  }
+}

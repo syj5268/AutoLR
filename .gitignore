@@ -1,0 +1,35 @@
+# Everything an experiment writes (structure detection, Gurobi references,
+# Phase 1 runs and caches, Phase 3 programs, LR results)
+results/
+
+# MIPLIB-NL source data used by the T01-T04 generators (download separately)
+MIPLIB-NL/
+
+# Scratch benchmarks created by the tests
+benchmarks/pytest_*/
+
+# Your own benchmarks (tools/new_benchmark.py's default folder). To version one,
+# keep it outside this repository (tools/new_benchmark.py --dir DIR) and list DIR
+# in AUTOLR_BENCHMARK_PATH; see docs/new_formulation.md.
+benchmarks/custom/
+
+# Instances written by the benchmark generators (default output folder;
+# the shipped instances live in instances/)
+benchmarks/*/*/generated/
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+.pytest_cache/
+
+# Feasibility Jump shared library (built on first use by lr_engine/feasibility_jump/build.sh)
+lr_engine/feasibility_jump/libfj.*
+
+# hMETIS binary (not redistributable; see lr_engine/structure_detection/algorithm/hmetis.jl)
+lr_engine/structure_detection/algorithm/hmetis
+
+# API keys
+.env
+
+.DS_Store

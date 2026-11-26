@@ -1,0 +1,29 @@
+{
+  "id": "P05",
+  "name": "Order batching in steelmaking and continuous casting",
+  "split": "validation",
+  "sense": "min",
+  "source": "Tang et al. (2011)",
+  "num_constraint_families": 6,
+  "relaxations": {
+    "expert": [
+      "c2"
+    ],
+    "autolr": [
+      "c2",
+      "c4_lb"
+    ]
+  },
+  "instances": {
+    "medium": [
+      "P05_500_15_1.00_ps1p5_1.npz",
+      "P05_500_15_1.00_ps1p5_2.npz",
+      "P05_500_15_1.00_ps1p5_3.npz"
+    ],
+    "hard": [
+      "P05_400_15_1.00_ps2_1.npz",
+      "P05_400_15_1.00_ps2_2.npz",
+      "P05_400_15_1.00_ps2_3.npz"
+    ]
+  }
+}

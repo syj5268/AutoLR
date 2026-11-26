@@ -1,0 +1,31 @@
+LR state (raw_data, read-only): the final state of the bundle run
+- lr.relaxed_data lists the relaxed rows, as records like those of
+  lr.original.constraint_data.
+- raw_data["variables"]: the current Lagrangian subproblem solution. It
+  satisfies every retained constraint, bound and integrality requirement;
+  only the relaxed rows in lr.relaxed_data can be violated. Subproblems are
+  often degenerate, so some of its values are arbitrary tie-breaks.
+- raw_data["dual_variables"]: the multipliers that produced it, a vector
+  aligned with lr.relaxed_data.
+- raw_data["aggregate_primal"]: the bundle method's convex combination of
+  the subproblem solutions of the whole run, with "variables",
+  "relaxed_violation" per relaxed row, "total_relaxed_violation" and
+  "objective_estimate". It satisfies the retained constraints but may be
+  fractional: an integral coordinate is a decision the dual has settled, a
+  fractional one is still open.
+- raw_data["iterates"]: the run's subproblem solutions up to this state,
+  oldest first (at most its latest 500), each with "iteration",
+  "lagrangian_value", "variables" (nonzero values only: a name that is not
+  listed is 0) and the multipliers that produced it, sparse as "dual_index"
+  (1-based positions in lr.relaxed_data) and "dual_value". The last one is
+  raw_data["variables"]. Like it, each satisfies the retained constraints and
+  may violate relaxed rows; early ones come from multipliers far from their
+  final values. A run may have few of them.
+- There is no incumbent: the program is the run's only primal heuristic.
+- raw_data also holds objective_value, solver_status and iteration.
+Handle the absence of every optional key.
+The recovery function must use the LR state: one that builds the same
+solution whatever the relaxed solutions, multipliers and aggregate primal are
+is not a primal recovery and is rejected as lr_independent, however good its
+objective. Only the recovery is checked; the improvement may search as it
+sees fit.

@@ -1,0 +1,27 @@
+{
+  "id": "T05",
+  "name": "Residential tower design with sector and ownership quotas",
+  "split": "heldout",
+  "sense": "max",
+  "source": "dutch_housing_problem from LLMs-For-Optimization-Reformulations (Ferchtandiker, 2025)",
+  "num_constraint_families": 7,
+  "relaxations": {
+    "expert": null,
+    "autolr": [
+      "c3",
+      "c6"
+    ]
+  },
+  "instances": {
+    "medium": [
+      "T05_f5_c290_inv0p85_free0p15_1.npz",
+      "T05_f5_c290_inv0p85_free0p15_2.npz",
+      "T05_f5_c290_inv0p85_free0p15_3.npz"
+    ],
+    "hard": [
+      "T05_f7_c300_inv0p85_free0p15_1.npz",
+      "T05_f7_c300_inv0p85_free0p15_2.npz",
+      "T05_f7_c300_inv0p85_free0p15_3.npz"
+    ]
+  }
+}

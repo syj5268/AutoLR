@@ -1,0 +1,18 @@
+{
+  "relaxed_constraints": [
+    {
+      "id": "8",
+      "constraint": "c_{ij} \\le c_{i,j+1} - p_{i,j+1},\\ \\forall i,\\ \\forall j \\in \\{1,\\dots,S-1\\}",
+      "location": "Equation (8), Section II.B / Section III.A",
+      "reason": "The paper states that only constraints (8) couple different stages, and that relaxing them allows the original problem to be decomposed into easily solvable sub-problems.",
+      "role": "precedence / inter-stage coupling",
+      "decomposition_effect": "Enables stage decomposition of the original hybrid flow-shop problem into easier sub-problems; the paper then describes the relaxed problem as decomposable and solved via dynamic programming-based subproblem solution.",
+      "selection_basis": "theoretical"
+    }
+  ],
+  "ambiguities": [
+    "The paper explicitly says in Section III.A that only constraints (8) are relaxed, so there is no experimental comparison among multiple relaxation choices.",
+    "The paper later writes that the relaxed problem can be decomposed into N sub-problems through equations (15)-(16), while also describing the approach as stage decomposition; this decomposition description is internally inconsistent.",
+    "Constraint (8) is printed with p_{i,j+1} although the parameter definition uses p_{ji}; the exact notation of the relaxed constraint is inconsistent in the paper."
+  ]
+}

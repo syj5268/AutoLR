@@ -1,0 +1,28 @@
+{
+  "id": "P01",
+  "name": "Capacitated multi-item lot sizing",
+  "split": "validation",
+  "sense": "min",
+  "source": "Gao et al. (2024)",
+  "num_constraint_families": 5,
+  "relaxations": {
+    "expert": [
+      "c3"
+    ],
+    "autolr": [
+      "c3"
+    ]
+  },
+  "instances": {
+    "medium": [
+      "P01_75_90_0.90_1.npz",
+      "P01_75_90_0.90_2.npz",
+      "P01_75_90_0.90_3.npz"
+    ],
+    "hard": [
+      "P01_100_100_0.90_1.npz",
+      "P01_100_100_0.90_2.npz",
+      "P01_100_100_0.90_3.npz"
+    ]
+  }
+}

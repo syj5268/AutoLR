@@ -1,0 +1,29 @@
+{
+  "id": "T07",
+  "name": "Integrated patient-to-room and nurse-to-patient assignment",
+  "split": "heldout",
+  "sense": "min",
+  "source": "Brandt et al. (2025)",
+  "num_constraint_families": 19,
+  "relaxations": {
+    "expert": null,
+    "autolr": [
+      "c26"
+    ]
+  },
+  "instances": {
+    "medium": [
+      "T07_7_8_8_1.npz",
+      "T07_7_8_8_2.npz",
+      "T07_7_8_8_3.npz"
+    ],
+    "hard": [
+      "T07_14_8_8_1.npz",
+      "T07_14_8_8_2.npz",
+      "T07_14_8_8_3.npz"
+    ]
+  },
+  "search": {
+    "stall_patience": 5
+  }
+}

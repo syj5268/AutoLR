@@ -1,0 +1,6 @@
+[[REVISE_MEASURES]]
+
+Propose the next program. Revise current_best_code where its measurements
+show a weakness, or replace it with a different approach when the history
+points to one. Do not repeat a change that the history shows did not help
+without a concrete correction.

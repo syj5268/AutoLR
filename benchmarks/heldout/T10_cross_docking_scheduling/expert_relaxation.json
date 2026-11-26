@@ -1,0 +1,4 @@
+{
+  "relaxed_constraints": [],
+  "note": "Held-out benchmark: no published Lagrangian relaxation exists. The list is empty on purpose; hMETIS is the fixed reference."
+}

@@ -1,0 +1,37 @@
+{
+  "relaxed_constraints": [
+    {
+      "id": "7",
+      "constraint": "\\sum_{i=1}^{n}\\sum_{\\tau=\\max\\{0,t-p_i+1\\}}^{t} x_{i\\tau} \\le m_1,\\quad 0\\le t<T",
+      "location": "Equation (7), Section 2.1; explicitly stated in Section 2.2",
+      "reason": "The paper states that constraints (7), (11) and (12) are dualised to obtain the Lagrangian relaxation.",
+      "role": "stage-1 machine capacity",
+      "decomposition_effect": "Relaxing this time-coupling capacity constraint helps separate the problem by predefined batches, contributing to the decomposition into n_b batch subproblems.",
+      "selection_basis": "theoretical"
+    },
+    {
+      "id": "11",
+      "constraint": "\\sum_{k=1}^{n_b} b(k)\\left(z_{kt}-\\sum_{\\tau=0}^{t-\\rho_k} y_{k\\tau}\\right) \\le \\Omega,\\quad 0\\le t<T",
+      "location": "Equation (11), Section 2.1; explicitly stated in Section 2.2",
+      "reason": "The paper states that constraints (7), (11) and (12) are dualised to obtain the Lagrangian relaxation.",
+      "role": "storage capacity / inter-batch resource coupling",
+      "decomposition_effect": "Relaxing the shared storage-capacity constraint removes coupling across batches through the common storage resource, enabling decomposition into independent batch subproblems.",
+      "selection_basis": "theoretical"
+    },
+    {
+      "id": "12",
+      "constraint": "\\sum_{k=1}^{n_b}\\sum_{\\tau=\\max\\{0,t-\\rho_k+1\\}}^{t} y_{k\\tau} \\le m_2,\\quad 0\\le t<T",
+      "location": "Equation (12), Section 2.1; explicitly stated in Section 2.2",
+      "reason": "The paper states that constraints (7), (11) and (12) are dualised to obtain the Lagrangian relaxation.",
+      "role": "stage-2 machine capacity",
+      "decomposition_effect": "Relaxing this stage-2 time-capacity coupling constraint removes shared-machine interactions among batches, enabling decomposition into n_b separate batch subproblems.",
+      "selection_basis": "theoretical"
+    }
+  ],
+  "ambiguities": [
+    "The paper explicitly says in Section 2.2 that constraints (7), (11) and (12) are dualised; no alternative Lagrangian relaxation set is reported as superior in the computational study.",
+    "In equations (8)-(10), the batch index is printed as 0 <= k <= n_b, whereas batches are otherwise indexed from 1 to n_b.",
+    "In equation (11), the summation \\sum_{\\tau=0}^{t-\\rho_k} y_{k\\tau} is undefined in the text for t < \\rho_k unless interpreted as an empty sum.",
+    "Equation (1) may yield a non-integer planning horizon T, but the paper does not specify the rounding convention."
+  ]
+}

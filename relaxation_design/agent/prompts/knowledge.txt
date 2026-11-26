@@ -1,0 +1,9 @@
+The primary objective is to maximize `dual_auc_score`. Over a fixed wall-clock
+horizon, it rewards Lagrangian relaxations that produce strong valid dual bounds
+early and maintain them consistently. When a reference bound is available, the
+score is normalized to [0, 1].
+
+Relaxation performance depends on the interaction among dual-bound strength,
+subproblem difficulty, and dual-optimization difficulty. No structural property
+is decisive on its own; attribute factor effects only when supported by the
+supplied measurements.

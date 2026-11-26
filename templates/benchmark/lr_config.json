@@ -1,0 +1,31 @@
+{
+  "_comment": "One LR run under the paper's protocol: proximal bundle from zero multipliers, Gurobi subproblems (blocks solved in parallel, one Julia thread per core, one Gurobi thread per block), 120 s, no primal heuristic. Run: julia -t auto lr_engine/run_lr.jl <this file> [result.json]. Paths are relative to this file. relaxation.families.names lists model.jl group keys to dualize.",
+  "paper_id": "__ID__",
+  "instance_path": "__FIRST_MEDIUM__",
+  "paper_json_path": "expert_relaxation.json",
+  "algorithm": "bundle",
+  "relaxation": {
+    "strategy": "families",
+    "families": {
+      "names": [
+        "demand"
+      ]
+    }
+  },
+  "subproblem_solver": {
+    "solver_type": "gurobi",
+    "parallel": true
+  },
+  "multiplier_init": {
+    "method": "zero"
+  },
+  "bundle": {},
+  "termination": {
+    "max_time_sec": 120.0
+  },
+  "primal_recovery": {
+    "enabled": false
+  },
+  "verbose": true,
+  "log_frequency": 10
+}

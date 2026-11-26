@@ -1,0 +1,5 @@
+The harness calls recovery once and validates its result against the
+original model. It then calls improvement with feasible_solution, the
+validated recovery result (Dict{String,Float64} by variable name).
+Improvement returns a feasible solution; when it finds nothing better it
+returns feasible_solution.

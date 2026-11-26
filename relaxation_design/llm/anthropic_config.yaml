@@ -1,0 +1,12 @@
+model: claude-opus-5-5
+
+reasoning_effort: high
+
+max_tokens: 16384
+
+prompt_cache_ttl: 1h
+
+base_url: null
+
+max_families_in_prompt: 200
+max_prompt_chars: 100000

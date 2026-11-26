@@ -1,0 +1,1 @@
+Inputs: raw_data is empty, so build the solution from the formulation alone; a program that reads lr.relaxed_data is rejected.

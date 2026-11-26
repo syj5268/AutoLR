@@ -1,0 +1,26 @@
+{
+  "id": "T01",
+  "name": "Transportation planning with consistency and policy rules",
+  "split": "heldout",
+  "sense": "min",
+  "source": "bab1 from MIPLIB-NL (Li et al., 2026)",
+  "num_constraint_families": 7,
+  "relaxations": {
+    "expert": null,
+    "autolr": [
+      "c3"
+    ]
+  },
+  "instances": {
+    "medium": [
+      "T01_c80_cs1200_1.npz",
+      "T01_c80_cs1200_2.npz",
+      "T01_c80_cs1200_3.npz"
+    ],
+    "hard": [
+      "T01_c180_cs1200_2.npz",
+      "T01_c180_cs1200_3.npz",
+      "T01_c200_cs1200_1.npz"
+    ]
+  }
+}

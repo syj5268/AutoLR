@@ -1,0 +1,37 @@
+{
+  "relaxed_constraints": [
+    {
+      "id": "3",
+      "constraint": "\\sum_{n=1}^{N}(g_n-G^{\\min})\\,O_n\\,X_n^t \\ge 0 \\quad \\forall t=1,\\ldots,T",
+      "location": "Equation (3), discussed in Section 3.1 and used in Equation (10)",
+      "reason": "The paper explicitly states that non-negative Lagrangian multipliers lambda^t, mu^t and upsilon^t are assigned to constraints (3), (5) and (6) to form the Lagrangian function. Constraint (3) is relaxed and moved into the objective to simplify the LTPSP.",
+      "role": "grade lower-bound / blending constraint",
+      "decomposition_effect": "Relaxing the lower grade bound removes a period-coupled blending restriction from the primal feasible region and contributes to a more controllable relaxed problem solved through separate sub-problems within the LR framework.",
+      "selection_basis": "theoretical"
+    },
+    {
+      "id": "5",
+      "constraint": "\\sum_{n=1}^{N} O_n X_n^t \\le PC^{\\max} \\quad \\forall t=1,\\ldots,T",
+      "location": "Equation (5), discussed in Section 3.1 and used in Equation (10)",
+      "reason": "The paper explicitly includes constraint (5) in the Lagrangian relaxation by attaching multiplier mu^t. It is relaxed to remove the processing-capacity coupling from the constrained model.",
+      "role": "processing capacity constraint",
+      "decomposition_effect": "Relaxing processing capacity reduces cross-block competition for mill capacity within each period and helps decouple the scheduling problem into smaller sub-problems under fixed multipliers.",
+      "selection_basis": "theoretical"
+    },
+    {
+      "id": "6",
+      "constraint": "\\sum_{n=1}^{N}(O_n+W_n)X_n^t \\le MC^{\\max} \\quad \\forall t=1,\\ldots,T",
+      "location": "Equation (6), discussed in Section 3.1 and used in Equation (10)",
+      "reason": "The paper explicitly includes constraint (6) in the Lagrangian relaxation by attaching multiplier upsilon^t. It is relaxed to remove the mining-capacity coupling across blocks and periods in the constrained optimization.",
+      "role": "mining capacity constraint",
+      "decomposition_effect": "Relaxing mining capacity removes a major resource-coupling restriction and enables the relaxed LTPSP to be decomposed into more manageable sub-problems for fixed multipliers.",
+      "selection_basis": "theoretical"
+    }
+  ],
+  "ambiguities": [
+    "The paper does not provide an experimental comparison among alternative relaxation choices; therefore the selected relaxed constraints are identified from the theoretical LR design.",
+    "Section 3.1 states that constraints (3), (5), and (6) are relaxed. Constraint (2) is not mentioned as relaxed, despite being another grade blending constraint.",
+    "The paper says the relaxed problem is split into smaller sub-problems and solved through dynamic programming, but it does not provide a fully explicit algebraic decomposition structure.",
+    "The notation in the paper is inconsistent in places: the uncertainty objective is denoted as Z' or Z0, and the symbol r is reused as both discount rate and a summation index elsewhere."
+  ]
+}

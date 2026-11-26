@@ -1,0 +1,13 @@
+This request asks for strategies, not a program. Propose n_strategies
+materially different strategies for the program described above; do not
+write code. Each strategy will be implemented separately, as a complete
+program, by a later request. Give each a short, distinct name and a summary
+of a few sentences: how the recovery builds a feasible solution, how the
+improvement makes it better, and which inputs each one uses.
+
+Return only this JSON object instead of a program:
+{
+  "schema_version": "1.0",
+  "status": "success",
+  "payload": {"strategies": [{"name": "...", "summary": "..."}]}
+}
